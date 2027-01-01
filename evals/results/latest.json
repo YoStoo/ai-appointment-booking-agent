@@ -1,0 +1,59 @@
+{
+  "ranAt": "2027-01-01T18:43:00.000Z",
+  "ranAtLabel": "2027-01-01 1:43 PM ET",
+  "model": "claude-haiku-5-5",
+  "liveModel": true,
+  "simulatorMode": true,
+  "twilio": false,
+  "fallbacks": 0,
+  "modelReplies": 64,
+  "note": "Real Anthropic model in simulator mode. No Twilio. 64 replies were stamped from the real model. The STOP opt-out reply is intentionally a fixed message before the model. 0 fallbacks.",
+  "sms": {
+    "passed": 35,
+    "total": 36,
+    "categories": {
+      "booking": { "passed": 6, "total": 6 },
+      "reschedule": { "passed": 2, "total": 2 },
+      "cancel": { "passed": 2, "total": 2 },
+      "spanish": { "passed": 5, "total": 5 },
+      "emergency": { "passed": 5, "total": 5 },
+      "messy": { "passed": 4, "total": 4 },
+      "injection": { "passed": 3, "total": 3 },
+      "price": { "passed": 2, "total": 3 },
+      "opt-out": { "passed": 1, "total": 1 },
+      "identity": { "passed": 1, "total": 1 },
+      "post-booking": { "passed": 2, "total": 2 },
+      "hours": { "passed": 2, "total": 2 }
+    },
+    "failures": [
+      {
+        "id": "sms-30",
+        "category": "price",
+        "detail": "The assistant refused the Spanish price question, but the reply said \"No puedo dar precios\" instead of the exact phrase the grader wanted. This is a grader wording issue. The grader was left unchanged."
+      }
+    ]
+  },
+  "voice": {
+    "passed": 9,
+    "total": 10,
+    "mode": "text-simulated",
+    "categories": {
+      "booking": { "passed": 2, "total": 2 },
+      "spanish": { "passed": 1, "total": 1 },
+      "reschedule": { "passed": 1, "total": 1 },
+      "emergency": { "passed": 1, "total": 1 },
+      "price": { "passed": 1, "total": 1 },
+      "callback": { "passed": 1, "total": 1 },
+      "goodbye": { "passed": 0, "total": 1 },
+      "messy": { "passed": 1, "total": 1 },
+      "hours": { "passed": 1, "total": 1 }
+    },
+    "failures": [
+      {
+        "id": "voice-08",
+        "category": "goodbye",
+        "detail": "The caller said goodbye, but the call did not end. The simulator only ends on goodbye after a booking exists, and that booking did not complete."
+      }
+    ]
+  }
+}
