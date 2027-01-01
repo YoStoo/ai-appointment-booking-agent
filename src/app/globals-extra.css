@@ -1,0 +1,81 @@
+.demo-page {
+  padding: 28px 0 64px;
+}
+
+.demo-intro h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: 0 0 8px;
+}
+
+.demo-intro p {
+  max-width: 46rem;
+  color: var(--ink-soft);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: var(--copper-dark);
+  margin: 0 0 8px;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  justify-content: space-between;
+  margin: 24px 0;
+}
+
+.demo-toolbar label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.demo-toolbar select {
+  min-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.demo-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-tabs button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.demo-tabs button.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.voice-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.voice-thread {
+  min-height: 280px;
+  max-height: 420px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
