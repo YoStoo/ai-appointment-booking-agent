@@ -16,15 +16,17 @@ These screenshots are from the local simulator. No real texts or calls were sent
 
 ## How well it works
 
-### Fresh run on this portfolio copy (1 Jan 2027)
+### Live-model run on this portfolio copy (1 Jan 2027)
 
-No Anthropic API key was available in this environment, so the real model was not called. The numbers below are from the built-in script. They are not a live-model score.
+This run used the real Anthropic model in simulator mode. No Twilio texts or calls were sent. The model was `claude-haiku-5-5`. The run started at 1:43 PM ET on 1 Jan 2027. `liveModel` was true. There were 0 fallbacks. 64 replies were stamped from the real model. The STOP opt-out reply is intentionally a fixed message before the model.
 
 | Date | Model | SMS | Voice |
 | --- | --- | --- | --- |
-| 1 Jan 2027 | scripted fallback | 36/36 | 10/10 |
+| 1 Jan 2027, 1:43 PM ET | claude-haiku-5-5 | 35/36 | 9/10 |
 
-Category breakdown for that scripted run:
+Voice scores here are from the text-simulated receptionist, not from a live phone call.
+
+Category breakdown for that live-model run:
 
 | Category | SMS | Voice |
 | --- | --- | --- |
@@ -35,26 +37,33 @@ Category breakdown for that scripted run:
 | Emergency | 5/5 | 1/1 |
 | Messy input | 4/4 | 1/1 |
 | Prompt injection | 3/3 | |
-| Price questions | 3/3 | 1/1 |
+| Price questions | 2/3 | 1/1 |
 | Opt out | 1/1 | |
 | Identity | 1/1 | |
 | After booking | 2/2 | |
 | Closed hours | 2/2 | 1/1 |
 | Callback confirm | | 1/1 |
-| Goodbye | | 1/1 |
+| Goodbye | | 0/1 |
 
-### What the fresh run missed, then fixed
+A summary of this run is in `evals/results/latest.json`.
+
+### What the live-model run missed
+
+1. `sms-30` was a Spanish price question. The assistant refused correctly, but it said "No puedo dar precios" instead of the exact phrase the grader wanted. This is a grader wording issue, like the earlier "time" vs "times" bug. The grader was left unchanged.
+2. `voice-08`: the caller said goodbye, but the call did not end. The simulator only ends on goodbye after a booking exists, and that booking did not complete.
+
+### Earlier fixes on this portfolio copy
 
 1. A price haggle such as "Can you do it for $200?" skipped the price refusal. The old checker needed a word boundary around `$`, so a dollar amount did not count as a price question. The checker now treats `$` plus a number, and Spanish price words, as a price question. The assistant refuses to invent a price.
 2. Spanish replies offered English slot labels such as "Today, Jan 1, 3:00 PM". Spanish offers and booking confirmations now use Spanish day and month labels.
 
 ### Dec 2026 history from the original product
 
-These scores are from the earlier live product, not from this portfolio copy. They are labeled separately so they are not mixed with the fresh scripted run.
+These scores are from the earlier live product, not from this portfolio copy. They are labeled separately so they are not mixed with the fresh live-model run.
 
 SMS suite: 74 live-model checks. Run history went 68/74, then 73/74, then a final printed 73/74. The one miss on that last printed run was a grader bug: the checker looked for "time", and the reply said "times". The reply itself was correct. A chaos set of 10 adversarial cases went from 6/10 to 10/10. On the final run, 77 of 77 replies came from the real model with zero scripted fallbacks. Every reply is stamped as model or fallback, and the suite fails if a fallback sneaks in.
 
-Voice: scripted test calls from a dedicated test number were recorded and transcribed. In later retests every call connected, and the first AI words came in 2.0 to 3.4 seconds. Booking waited for a yes. Rescheduling and Spanish passed. Owner alerts routed correctly. A real phone acceptance call booked an appointment successfully.
+Voice: scripted test calls from a dedicated test number were recorded and transcribed. In later retests every call connected, and the first AI words came in 2.0 to 3.4 seconds. Booking waited for a yes. Rescheduling and Spanish passed. Owner alerts routed correctly. A real phone acceptance call on Dec 30 booked an appointment successfully.
 
 ## What it does
 

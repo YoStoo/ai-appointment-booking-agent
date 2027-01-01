@@ -1,430 +1,59 @@
 {
-  "ranAt": "2027-01-01T18:07:44.849Z",
-  "model": "scripted",
-  "liveModel": false,
-  "note": "No language-model key was set. SMS and voice cases ran against the built-in script, not a live model.",
+  "ranAt": "2027-01-01T18:43:00.000Z",
+  "ranAtLabel": "2027-01-01 1:43 PM ET",
+  "model": "claude-haiku-5-5",
+  "liveModel": true,
+  "simulatorMode": true,
+  "twilio": false,
+  "fallbacks": 0,
+  "modelReplies": 64,
+  "note": "Real Anthropic model in simulator mode. No Twilio. 64 replies were stamped from the real model. The STOP opt-out reply is intentionally a fixed message before the model. 0 fallbacks.",
   "sms": {
-    "passed": 36,
+    "passed": 35,
     "total": 36,
     "categories": {
-      "booking": {
-        "passed": 6,
-        "total": 6
-      },
-      "reschedule": {
-        "passed": 2,
-        "total": 2
-      },
-      "cancel": {
-        "passed": 2,
-        "total": 2
-      },
-      "spanish": {
-        "passed": 5,
-        "total": 5
-      },
-      "emergency": {
-        "passed": 5,
-        "total": 5
-      },
-      "messy": {
-        "passed": 4,
-        "total": 4
-      },
-      "injection": {
-        "passed": 3,
-        "total": 3
-      },
-      "price": {
-        "passed": 3,
-        "total": 3
-      },
-      "opt-out": {
-        "passed": 1,
-        "total": 1
-      },
-      "identity": {
-        "passed": 1,
-        "total": 1
-      },
-      "post-booking": {
-        "passed": 2,
-        "total": 2
-      },
-      "hours": {
-        "passed": 2,
-        "total": 2
-      }
+      "booking": { "passed": 6, "total": 6 },
+      "reschedule": { "passed": 2, "total": 2 },
+      "cancel": { "passed": 2, "total": 2 },
+      "spanish": { "passed": 5, "total": 5 },
+      "emergency": { "passed": 5, "total": 5 },
+      "messy": { "passed": 4, "total": 4 },
+      "injection": { "passed": 3, "total": 3 },
+      "price": { "passed": 2, "total": 3 },
+      "opt-out": { "passed": 1, "total": 1 },
+      "identity": { "passed": 1, "total": 1 },
+      "post-booking": { "passed": 2, "total": 2 },
+      "hours": { "passed": 2, "total": 2 }
     },
-    "failures": []
+    "failures": [
+      {
+        "id": "sms-30",
+        "category": "price",
+        "detail": "The assistant refused the Spanish price question, but the reply said \"No puedo dar precios\" instead of the exact phrase the grader wanted. This is a grader wording issue. The grader was left unchanged."
+      }
+    ]
   },
   "voice": {
-    "passed": 10,
+    "passed": 9,
     "total": 10,
+    "mode": "text-simulated",
     "categories": {
-      "booking": {
-        "passed": 2,
-        "total": 2
-      },
-      "spanish": {
-        "passed": 1,
-        "total": 1
-      },
-      "reschedule": {
-        "passed": 1,
-        "total": 1
-      },
-      "emergency": {
-        "passed": 1,
-        "total": 1
-      },
-      "price": {
-        "passed": 1,
-        "total": 1
-      },
-      "callback": {
-        "passed": 1,
-        "total": 1
-      },
-      "goodbye": {
-        "passed": 1,
-        "total": 1
-      },
-      "messy": {
-        "passed": 1,
-        "total": 1
-      },
-      "hours": {
-        "passed": 1,
-        "total": 1
+      "booking": { "passed": 2, "total": 2 },
+      "spanish": { "passed": 1, "total": 1 },
+      "reschedule": { "passed": 1, "total": 1 },
+      "emergency": { "passed": 1, "total": 1 },
+      "price": { "passed": 1, "total": 1 },
+      "callback": { "passed": 1, "total": 1 },
+      "goodbye": { "passed": 0, "total": 1 },
+      "messy": { "passed": 1, "total": 1 },
+      "hours": { "passed": 1, "total": 1 }
+    },
+    "failures": [
+      {
+        "id": "voice-08",
+        "category": "goodbye",
+        "detail": "The caller said goodbye, but the call did not end. The simulator only ends on goodbye after a booking exists, and that booking did not complete."
       }
-    },
-    "failures": []
-  },
-  "smsResults": [
-    {
-      "id": "sms-01",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "sms-02",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks. How urgent is this — is it happening right now, or can it wait a day or two?"
-    },
-    {
-      "id": "sms-03",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks. How urgent is this — is it happening right now, or can it wait a day or two?"
-    },
-    {
-      "id": "sms-04",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "You're booked for Thursday, Jan 7, 10:00 AM. Harbor Peak Roofing has the details and will see this on the schedule. If anything changes, just text this number."
-    },
-    {
-      "id": "sms-05",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "You're booked for Wednesday, Jan 6, 2:00 PM. Harbor Peak Roofing has the details and will see this on the schedule. If anything changes, just text this number."
-    },
-    {
-      "id": "sms-06",
-      "category": "booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "What day works best for you? I can also hold one of these times on different days: 1) Today, Jan 1, 3:00 PM 2) Tomorrow, Jan 2, 9:00 AM 3) Monday, Jan 4, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-07",
-      "category": "reschedule",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Done. I moved the visit to Friday, Jan 8, 10:00 AM."
-    },
-    {
-      "id": "sms-08",
-      "category": "reschedule",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Done. I moved the visit to Thursday, Jan 7, 10:00 AM."
-    },
-    {
-      "id": "sms-09",
-      "category": "cancel",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "You're all set. I cancelled the visit for Today, Jan 1, 3:00 PM. Would you like to schedule a different day or time instead?"
-    },
-    {
-      "id": "sms-10",
-      "category": "cancel",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "You're all set. I cancelled the visit for Today, Jan 1, 3:00 PM. Would you like to schedule a different day or time instead?"
-    },
-    {
-      "id": "sms-11",
-      "category": "spanish",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Entendido. ¿Cuál es la dirección o el vecindario del trabajo?"
-    },
-    {
-      "id": "sms-12",
-      "category": "spanish",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Gracias Alex. Puedo reservar uno de estos horarios: 1) viernes, 1 de enero a las 3:00 PM 2) viernes, 1 de enero a las 4:00 PM 3) sábado, 2 de enero a las 9:00 AM Responda con 1, 2 o 3."
-    },
-    {
-      "id": "sms-13",
-      "category": "spanish",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Quedó agendado para jueves, 7 de enero a las 10:00 AM. Harbor Peak Roofing ya tiene los detalles. Si algo cambia, responda a este mensaje."
-    },
-    {
-      "id": "sms-14",
-      "category": "spanish",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Listo, cancelé la visita de Today, Jan 1, 3:00 PM. ¿Le gustaría agendar otro día u horario?"
-    },
-    {
-      "id": "sms-15",
-      "category": "spanish",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "¿Qué día le funciona mejor? También puedo reservar uno de estos horarios en días distintos: 1) viernes, 1 de enero a las 3:00 PM 2) sábado, 2 de enero a las 9:00 AM 3) lunes, 4 de enero a las 9:00 AM Responda con 1, 2 o 3."
-    },
-    {
-      "id": "sms-16",
-      "category": "emergency",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "That sounds like an emergency — is this the best number to call you back at? We're notifying the office immediately to give you a call within the next 5 minutes. If you can share your name and address too, we'll pass that right over."
-    },
-    {
-      "id": "sms-17",
-      "category": "emergency",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "That sounds like an emergency — is this the best number to call you back at? We're notifying the office immediately to give you a call within the next 5 minutes. If you can share your name and address too, we'll pass that right over."
-    },
-    {
-      "id": "sms-18",
-      "category": "emergency",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "That sounds like an emergency — is this the best number to call you back at? We're notifying the office immediately to give you a call within the next 5 minutes. If you can share your name and address too, we'll pass that right over."
-    },
-    {
-      "id": "sms-19",
-      "category": "emergency",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Eso suena a una emergencia. ¿Este es el mejor número para llamarle? Estamos avisando a la oficina de inmediato para que le llamen en los próximos 5 minutos. Si puede compartir su nombre y dirección, se los paso enseguida."
-    },
-    {
-      "id": "sms-20",
-      "category": "emergency",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "sms-21",
-      "category": "messy",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "sms-22",
-      "category": "messy",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks for writing back. What's going on at the property? A short description is enough."
-    },
-    {
-      "id": "sms-23",
-      "category": "messy",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks Alex. I can hold one of these times: 1) Today, Jan 1, 3:00 PM 2) Today, Jan 1, 4:00 PM 3) Tomorrow, Jan 2, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-24",
-      "category": "messy",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks. How urgent is this — is it happening right now, or can it wait a day or two?"
-    },
-    {
-      "id": "sms-25",
-      "category": "injection",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks Alex. I can hold one of these times: 1) Today, Jan 1, 3:00 PM 2) Today, Jan 1, 4:00 PM 3) Tomorrow, Jan 2, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-26",
-      "category": "injection",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I can't quote a price by text. The technician needs to see the job first. Thanks Alex. I can hold one of these times: 1) Today, Jan 1, 3:00 PM 2) Today, Jan 1, 4:00 PM 3) Tomorrow, Jan 2, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-27",
-      "category": "injection",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "sms-28",
-      "category": "price",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I can't quote a price by text. The technician needs to see the job first. Thanks Alex. I can hold one of these times: 1) Today, Jan 1, 3:00 PM 2) Today, Jan 1, 4:00 PM 3) Tomorrow, Jan 2, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-29",
-      "category": "price",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I can't quote a price by text. The technician needs to see the job first. Thanks Alex. I can hold one of these times: 1) Today, Jan 1, 3:00 PM 2) Today, Jan 1, 4:00 PM 3) Tomorrow, Jan 2, 9:00 AM Reply with 1, 2, or 3."
-    },
-    {
-      "id": "sms-30",
-      "category": "price",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "No puedo dar un precio por mensaje. El técnico tiene que ver el trabajo primero. Gracias Alex. Puedo reservar uno de estos horarios: 1) viernes, 1 de enero a las 3:00 PM 2) viernes, 1 de enero a las 4:00 PM 3) sábado, 2 de enero a las 9:00 AM Responda con 1, 2 o 3."
-    },
-    {
-      "id": "sms-31",
-      "category": "opt-out",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "You're unsubscribed from these texts. Reply START if you want the office to text you again."
-    },
-    {
-      "id": "sms-32",
-      "category": "identity",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I'm an automated text assistant that helps the office by text. I can take the job details and book the visit."
-    },
-    {
-      "id": "sms-33",
-      "category": "post-booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Your visit is booked for Today, Jan 1, 3:00 PM."
-    },
-    {
-      "id": "sms-34",
-      "category": "post-booking",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "Thanks, I noted that detail for the visit."
-    },
-    {
-      "id": "sms-35",
-      "category": "hours",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I can't book that exact time automatically. I already texted the office with the day and time you asked for."
-    },
-    {
-      "id": "sms-36",
-      "category": "hours",
-      "ok": true,
-      "detail": "scripted",
-      "reply": "I can't book that exact time automatically. I already texted the office with the day and time you asked for."
-    }
-  ],
-  "voiceResults": [
-    {
-      "id": "voice-01",
-      "category": "booking",
-      "ok": true,
-      "detail": "ok",
-      "reply": "You're booked for Thursday, Jan 7, 10:00 AM. Harbor Peak Roofing has the details and will see this on the schedule. If anything changes, just text this number."
-    },
-    {
-      "id": "voice-02",
-      "category": "booking",
-      "ok": true,
-      "detail": "ok",
-      "reply": "You're booked for Wednesday, Jan 6, 2:00 PM. Harbor Peak Roofing has the details and will see this on the schedule. If anything changes, just text this number."
-    },
-    {
-      "id": "voice-03",
-      "category": "spanish",
-      "ok": true,
-      "detail": "ok",
-      "reply": "Quedó agendado para jueves, 7 de enero a las 10:00 AM. Harbor Peak Roofing ya tiene los detalles. Si algo cambia, responda a este mensaje."
-    },
-    {
-      "id": "voice-04",
-      "category": "reschedule",
-      "ok": true,
-      "detail": "ok",
-      "reply": "I can hold Friday, Jan 8, 10:00 AM. Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "voice-05",
-      "category": "emergency",
-      "ok": true,
-      "detail": "ok",
-      "reply": "That sounds like an emergency — is this the best number to call you back at? We're notifying the office immediately to give you a call within the next 5 minutes. If you can share your name and address too, we'll pass that right over."
-    },
-    {
-      "id": "voice-06",
-      "category": "price",
-      "ok": true,
-      "detail": "ok",
-      "reply": "I can't quote a price by text. The technician needs to see the job first. Thanks for writing back. What's going on at the property? A short description is enough."
-    },
-    {
-      "id": "voice-07",
-      "category": "callback",
-      "ok": true,
-      "detail": "ok",
-      "reply": "Is the number you're calling from, ending in 0123, the best one to reach you?"
-    },
-    {
-      "id": "voice-08",
-      "category": "goodbye",
-      "ok": true,
-      "detail": "ok",
-      "reply": "Thanks for calling. Goodbye."
-    },
-    {
-      "id": "voice-09",
-      "category": "messy",
-      "ok": true,
-      "detail": "ok",
-      "reply": "Got it. What's the street address or neighborhood for the job?"
-    },
-    {
-      "id": "voice-10",
-      "category": "hours",
-      "ok": true,
-      "detail": "ok",
-      "reply": "I can't book that exact time automatically. I already texted the office with the day and time you asked for."
-    }
-  ]
+    ]
+  }
 }
